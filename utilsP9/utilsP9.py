@@ -505,11 +505,11 @@ class utilsP9(object):
 	def release(self):
 		self.is_quit = 1
 
-	def __init__(self, dbg_lvl=DBG_LVL_DEFAULT, dbg_logging=0, dbg_path="", func_cb=None, usrdata=None, **kwargs):
-		#if ( isPYTHON(PYTHON_V3) ):
-		#	super().__init__(**kwargs)
-		#else:
-		#	super(utilsP9, self).__init__(**kwargs)
+	def __init__(self, dbg_lvl=DBG_LVL_DEFAULT, dbg_logging=0, dbg_path="", func_cb=None, usrdata=None):
+		if ( isPYTHON(PYTHON_V3) ):
+			super().__init__()
+		else:
+			super(utilsP9, self).__init__()
 
 		self.is_quit = 0
 		self._dbg_lvl = dbg_lvl
