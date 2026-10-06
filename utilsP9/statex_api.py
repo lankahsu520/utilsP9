@@ -18,10 +18,10 @@
 
 #import os, sys, errno, getopt, signal, time, io
 #from time import sleep
-from .utilsP9 import *
+from .utilsP9_api import *
 from .threadx_api import *
 
-class statex_ctx(utilsP9, threadx_ctx):
+class statex_ctx(utilsP9_ctx, threadx_ctx):
 
 	def statex_length(self):
 		ret = 0

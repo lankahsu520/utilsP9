@@ -483,9 +483,9 @@ def JSON_TR_FORMAT(jroot, **kwargs):
 	JSON_XX_FORMAT(f_back, DBG_LVL_TRACE, COLOR_DARY_GRAY, jroot, **kwargs)
 
 #******************************************************************************
-# utilsP9
+# utilsP9_ctx
 #******************************************************************************
-class utilsP9(object):
+class utilsP9_ctx(object):
 	def inkey(self):
 		if ( isOS(OS_WINDOWS) ):
 			import keyboard
@@ -509,7 +509,7 @@ class utilsP9(object):
 		if ( isPYTHON(PYTHON_V3) ):
 			super().__init__()
 		else:
-			super(utilsP9, self).__init__()
+			super(utilsP9_ctx, self).__init__()
 
 		self.is_quit = 0
 		self._dbg_lvl = dbg_lvl

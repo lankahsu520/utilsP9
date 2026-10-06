@@ -18,7 +18,7 @@
 
 #import os, sys, errno, getopt, signal, time, io
 #from time import sleep
-from .utilsP9 import *
+from .utilsP9_api import *
 
 #from _thread import start_new_thread
 import threading
@@ -86,9 +86,9 @@ class threadx_ctx(object):
 
 	def __init__(self, **kwargs):
 		if ( isPYTHON(PYTHON_V3) ):
-			super().__init__(**kwargs)
+			super().__init__()
 		else:
-			super(threadx_ctx, self).__init__(**kwargs)
+			super(threadx_ctx, self).__init__()
 
 		self._inloop = 0
 		self._threading = None

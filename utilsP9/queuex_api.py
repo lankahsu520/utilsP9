@@ -18,10 +18,10 @@
 
 #import os, sys, errno, getopt, signal, time, io
 #from time import sleep
-from .utilsP9 import *
+from .utilsP9_api import *
 from .threadx_api import *
 
-class queuex_ctx(utilsP9, threadx_ctx):
+class queuex_ctx(utilsP9_ctx, threadx_ctx):
 
 	def queuex_length(self):
 		ret = 0
