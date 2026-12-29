@@ -178,7 +178,7 @@ class sysinfo_ctx(utilsP9_ctx, threadx_ctx):
 			DBG_IF_LN("press q to quit the loop ...")
 
 	def threadx_handler(self):
-		#DBG_IF_LN("{}".format(DBG_TXT_ENTER))
+		#DBG_IF_LN(DBG_TXT_ENTER)
 		self.threadx_set_inloop(1)
 		self.os_net_ipaddrs()
 		sleep(1)
@@ -186,7 +186,7 @@ class sysinfo_ctx(utilsP9_ctx, threadx_ctx):
 			self.sysinfo_show_watch()
 			self.threadx_sleep(self.interval)
 		self.threadx_set_inloop(0)
-		DBG_WN_LN("{}".format(DBG_TXT_BYE_BYE))
+		DBG_WN_LN(DBG_TXT_BYE_BYE)
 
 	def release(self):
 		if ( self.is_quit == 0 ):
@@ -194,10 +194,10 @@ class sysinfo_ctx(utilsP9_ctx, threadx_ctx):
 			if ( self.threadx_inloop() == 1 ):
 				self.threadx_wakeup()
 			self.threadx_join()
-			DBG_DB_LN("{}".format(DBG_TXT_DONE))
+			DBG_DB_LN(DBG_TXT_DONE)
 
 	def ctx_init(self):
-		DBG_DB_LN("{}".format(DBG_TXT_ENTER))
+		DBG_DB_LN(DBG_TXT_ENTER)
 
 		self.interval = 30
 
@@ -207,18 +207,18 @@ class sysinfo_ctx(utilsP9_ctx, threadx_ctx):
 		else:
 			super(sysinfo_ctx, self).__init__(**kwargs)
 
-		DBG_TR_LN("{}".format(DBG_TXT_ENTER))
+		DBG_TR_LN(DBG_TXT_ENTER)
 		self._kwargs = kwargs
 		self.ctx_init()
 
 	def parse_args(self, args):
-		DBG_TR_LN("{}".format(DBG_TXT_ENTER))
+		DBG_TR_LN(DBG_TXT_ENTER)
 		self._args = args
 		self.interval = args["interval"]
 		self.keyboard = args["keyboard"]
 
 	def start(self, args={"keyboard": 0, "interval": 10}):
-		DBG_TR_LN("{}".format(DBG_TXT_START))
+		DBG_TR_LN(DBG_TXT_START)
 		self.parse_args(args)
 		if (self.keyboard==1):
 			self.threadx_init()

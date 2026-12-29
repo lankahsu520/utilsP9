@@ -69,7 +69,7 @@ def app_release():
 
 	if ( is_release == 0 ):
 		is_release = 1
-		DBG_DB_LN("{}".format(DBG_TXT_ENTER))
+		DBG_DB_LN(DBG_TXT_ENTER)
 		for x in appX_list:
 			try:
 				objname = DBG_NAME(x)
@@ -78,7 +78,7 @@ def app_release():
 					x.release() # No handlers could be found for logger "google.api_core.bidi"
 			except Exception:
 				pass
-		DBG_DB_LN("{}".format(DBG_TXT_DONE))
+		DBG_DB_LN(DBG_TXT_DONE)
 
 def app_stop():
 	# dont block this function or print, signal_handler->app_stop
@@ -89,7 +89,7 @@ def app_stop():
 
 def app_exit():
 	app_stop()
-	DBG_DB_LN("{}".format(DBG_TXT_DONE))
+	DBG_DB_LN(DBG_TXT_DONE)
 
 def show_usage(argv):
 	print("Usage: {} <options...>".format(argv[0]) )

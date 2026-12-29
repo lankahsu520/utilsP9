@@ -35,7 +35,7 @@ class multicast_ctx(utilsP9_ctx, threadx_ctx):
 		if not self.sockfd is None:
 			self.sockfd.close()
 			self.sockfd = None
-			DBG_DB_LN("{}".format(DBG_TXT_DONE))
+			DBG_DB_LN(DBG_TXT_DONE)
 
 	def serverx(self):
 		mreq = struct.pack("4sl", socket.inet_aton(self.addr), socket.INADDR_ANY)
@@ -59,7 +59,7 @@ class multicast_ctx(utilsP9_ctx, threadx_ctx):
 		rlist = [self.sockfd]
 		wlist, xlist  = [], []
 
-		DBG_WN_LN("{}".format(DBG_TXT_RUN_LOOP))
+		DBG_WN_LN(DBG_TXT_RUN_LOOP)
 		while ( self.is_quit == 0 ):
 			readable, writeable, exceptional = select.select(rlist, wlist, xlist, 1)
 
@@ -89,11 +89,11 @@ class multicast_ctx(utilsP9_ctx, threadx_ctx):
 		self.closex()
 
 	def threadx_handler(self):
-		#DBG_IF_LN("{}".format(DBG_TXT_ENTER))
+		#DBG_IF_LN(DBG_TXT_ENTER)
 		self.threadx_set_inloop(1)
 		self.readx()
 		self.threadx_set_inloop(0)
-		DBG_WN_LN("{}".format(DBG_TXT_BYE_BYE))
+		DBG_WN_LN(DBG_TXT_BYE_BYE)
 
 	def release(self):
 		if ( self.is_quit == 0 ):
@@ -102,10 +102,10 @@ class multicast_ctx(utilsP9_ctx, threadx_ctx):
 				self.threadx_wakeup()
 			self.threadx_join()
 			self.closex()
-			DBG_DB_LN("{}".format(DBG_TXT_DONE))
+			DBG_DB_LN(DBG_TXT_DONE)
 
 	def ctx_init(self, url, port, readcb):
-		DBG_DB_LN("{}".format(DBG_TXT_ENTER))
+		DBG_DB_LN(DBG_TXT_ENTER)
 
 		self.sockfd = None
 		self.addr = url
@@ -124,16 +124,16 @@ class multicast_ctx(utilsP9_ctx, threadx_ctx):
 		else:
 			super(multicast_ctx, self).__init__(**kwargs)
 
-		DBG_TR_LN("{}".format(DBG_TXT_ENTER))
+		DBG_TR_LN(DBG_TXT_ENTER)
 		self._kwargs = kwargs
 		self.ctx_init(url, port, readcb)
 
 	def parse_args(self, args):
-		DBG_TR_LN("{}".format(DBG_TXT_ENTER))
+		DBG_TR_LN(DBG_TXT_ENTER)
 		self._args = args
 
 	def start(self, args={}):
-		DBG_TR_LN("{}".format(DBG_TXT_START))
+		DBG_TR_LN(DBG_TXT_START)
 		self.parse_args(args)
 		self.threadx_init()
 

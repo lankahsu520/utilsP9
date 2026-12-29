@@ -98,12 +98,12 @@ class queuex_ctx(utilsP9_ctx, threadx_ctx):
 				self.threadx_sleep(3)
 
 	def threadx_handler(self):
-		#DBG_IF_LN("{}".format(DBG_TXT_ENTER))
+		#DBG_IF_LN(DBG_TXT_ENTER)
 		self.threadx_set_inloop(1)
 		while ( self.is_quit == 0 ):
 			self.queuex_pop()
 		self.threadx_set_inloop(0)
-		DBG_WN_LN("{}".format(DBG_TXT_BYE_BYE))
+		DBG_WN_LN(DBG_TXT_BYE_BYE)
 
 	def release(self):
 		if ( self.is_quit == 0 ):
@@ -111,10 +111,10 @@ class queuex_ctx(utilsP9_ctx, threadx_ctx):
 			if ( self.threadx_inloop() == 1 ):
 				self.threadx_wakeup()
 			self.threadx_join()
-			DBG_DB_LN("{}".format(DBG_TXT_DONE))
+			DBG_DB_LN(DBG_TXT_DONE)
 
 	def ctx_init(self, name, queue_size, exec_cb, free_cb, is_hold=0, is_stack=0, is_sort=0, dict_key=""):
-		DBG_DB_LN("{}".format(DBG_TXT_ENTER))
+		DBG_DB_LN(DBG_TXT_ENTER)
 
 		self.items = []
 
@@ -133,16 +133,16 @@ class queuex_ctx(utilsP9_ctx, threadx_ctx):
 		else:
 			super(queuex_ctx, self).__init__(**kwargs)
 
-		DBG_TR_LN("{}".format(DBG_TXT_ENTER))
+		DBG_TR_LN(DBG_TXT_ENTER)
 		self._kwargs = kwargs
 		self.ctx_init(name, queue_size, exec_cb, free_cb, is_hold, is_stack, is_sort, dict_key)
 
 	def parse_args(self, args):
-		DBG_TR_LN("{}".format(DBG_TXT_ENTER))
+		DBG_TR_LN(DBG_TXT_ENTER)
 		self._args = args
 
 	def start(self, args={}):
-		DBG_TR_LN("{}".format(DBG_TXT_START))
+		DBG_TR_LN(DBG_TXT_START)
 		self.parse_args(args)
 		self.threadx_init()
 

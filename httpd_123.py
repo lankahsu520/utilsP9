@@ -50,7 +50,7 @@ class HTTPServer_ctx(http.server.SimpleHTTPRequestHandler):
 		DBG_IF_LN("** Body {} **".format( self.filename))
 
 	def do_PUT(self):
-		DBG_IF_LN("{}".format(DBG_TXT_ENTER))
+		DBG_IF_LN(DBG_TXT_ENTER)
 		self.dump_header()
 
 		if "Content-Length".lower() in map(str.lower, self.headers.keys()):
@@ -65,7 +65,7 @@ class HTTPServer_ctx(http.server.SimpleHTTPRequestHandler):
 		self.end_headers() # curl: (52) Empty reply from server
 
 	def do_GET(self):
-		DBG_IF_LN("{}".format(DBG_TXT_ENTER))
+		DBG_IF_LN(DBG_TXT_ENTER)
 		self.dump_header()
 
 		if "Content-Length".lower() in map(str.lower, self.headers.keys()):
@@ -80,7 +80,7 @@ class HTTPServer_ctx(http.server.SimpleHTTPRequestHandler):
 		self.end_headers() # curl: (52) Empty reply from server
 
 	def do_POST(self):
-		DBG_IF_LN("{}".format(DBG_TXT_ENTER))
+		DBG_IF_LN(DBG_TXT_ENTER)
 		self.dump_header()
 
 		if "Content-Length".lower() in map(str.lower, self.headers.keys()):
@@ -115,7 +115,7 @@ def app_release():
 
 	if ( is_release == 0 ):
 		is_release = 1
-		DBG_DB_LN("{}".format(DBG_TXT_ENTER))
+		DBG_DB_LN(DBG_TXT_ENTER)
 		for x in appX_list:
 			try:
 				objname = DBG_NAME(x)
@@ -124,7 +124,7 @@ def app_release():
 					x.release() # No handlers could be found for logger "google.api_core.bidi"
 			except Exception:
 				pass
-		DBG_DB_LN("{}".format(DBG_TXT_DONE))
+		DBG_DB_LN(DBG_TXT_DONE)
 
 def app_stop():
 	# dont block this function or print, signal_handler->app_stop

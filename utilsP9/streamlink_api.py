@@ -87,10 +87,10 @@ class streamlink_ctx(utilsP9_ctx):
 	def release(self):
 		if ( self.is_quit == 0 ):
 			self.is_quit = 1
-			DBG_DB_LN("{}".format(DBG_TXT_DONE))
+			DBG_DB_LN(DBG_TXT_DONE)
 
 	def ctx_init(self, url):
-		DBG_DB_LN("{}".format(DBG_TXT_ENTER))
+		DBG_DB_LN(DBG_TXT_ENTER)
 
 		self.stream_url = url
 		self.chunksize = 1024
@@ -102,16 +102,16 @@ class streamlink_ctx(utilsP9_ctx):
 		else:
 			super(streamlink_ctx, self).__init__(**kwargs)
 
-		DBG_TR_LN("{}".format(DBG_TXT_ENTER))
+		DBG_TR_LN(DBG_TXT_ENTER)
 		self._kwargs = kwargs
 		self.ctx_init(url)
 
 	def parse_args(self, args):
-		DBG_TR_LN("{}".format(DBG_TXT_ENTER))
+		DBG_TR_LN(DBG_TXT_ENTER)
 		self._args = args
 
 	def start(self, args={}):
-		DBG_TR_LN("{}".format(DBG_TXT_START))
+		DBG_TR_LN(DBG_TXT_START)
 		self.parse_args(args)
 
 		self.streams_urlparse()
